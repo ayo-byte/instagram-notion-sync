@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+  <!-- Unique identifier for this launchd job -->
+  <key>Label</key>
+  <string>com.jo.instagram-notion-sync</string>
+
+  <!-- The command to run (install.sh fills in the real paths) -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>SYNC_ALL_PATH</string>
+  </array>
+
+  <!-- Run at 8:00 AM and 8:00 PM every day -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Hour</key>
+      <integer>8</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Hour</key>
+      <integer>20</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+  </array>
+
+  <!-- Log stdout/stderr to the sync directory -->
+  <key>StandardOutPath</key>
+  <string>LOG_DIR/launchd_stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>LOG_DIR/launchd_stderr.log</string>
+
+  <!-- Run even if the scheduled time was missed (e.g. laptop was sleeping) -->
+  <!-- Note: launchd will run once after wake if a schedule was missed -->
+
+  <!-- Keep the environment clean -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>PYTHON_BIN_DIR:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key>
+    <string>HOME_DIR</string>
+  </dict>
+
+  <!-- Don't restart if it crashes -->
+  <key>KeepAlive</key>
+  <false/>
+
+</dict>
+</plist>
