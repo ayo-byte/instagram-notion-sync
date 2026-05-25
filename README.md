@@ -2,7 +2,7 @@
 
 Automatically sync your Instagram saved posts into Notion databases — organised by collection, tagged by topic, with a tools directory built from what creators mention.
 
-Built by [@jogerdts](https://instagram.com/jogerdts). Open source — contributions welcome.
+Open source — contributions welcome.
 
 ---
 
